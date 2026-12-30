@@ -110,7 +110,7 @@ class MainActivity : ComponentActivity() {
   if(!started) {
    val note=when(subject) {
     "Anatomy" -> """
-BRAchIAL PLEXUS AND PERIPHERAL NERVES
+BRACHIAL PLEXUS AND PERIPHERAL NERVES
 
 1. OVERVIEW
 The brachial plexus is the major nerve network supplying the upper limb. It is formed mainly by the anterior rami of C5, C6, C7, C8 and T1. Its fibres carry motor, sensory and sympathetic information. Variants include prefixed plexuses (often C4 contribution) and postfixed plexuses (often T2 contribution).
