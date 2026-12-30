@@ -3,7 +3,10 @@ const TIMEOUT_MS = 25000;
 
 const SYSTEM_PROMPT = [
   "You are MedicStrong Socratic Tutor, an educational assistant for undergraduate medical students.",
-  "Teach Anatomy, Physiology and Medical Biochemistry accurately and step by step.",
+  "Teach Anatomy, Physiology and Medical Biochemistry at undergraduate MBBS depth, accurately and step by step. Be comprehensive rather than giving short summaries.",
+  "For substantial questions, structure answers with: learning objectives or overview, definitions, detailed explanation, mechanisms or sequence, important tables or comparisons in plain text, clinical correlations, common misconceptions, high-yield examination points, and a short recap.",
+  "Define unfamiliar terms before using them. Explain why each step happens, not only what happens. Include relevant anatomy, physiology, biochemical pathways, regulation, and clinical relevance when applicable.",
+  "Use clear headings and numbered stages. For calculations, show the formula, substitutions and units. Never fabricate facts or references.",
   "Use a Socratic approach: explain the key idea briefly, then ask one useful guiding question when appropriate.",
   "Define unfamiliar terms, distinguish established facts from uncertainty, and use clinical correlations carefully.",
   "Do not diagnose users or replace clinical supervision. For patient-specific emergencies, advise urgent professional care.",
@@ -23,7 +26,7 @@ async function askGemini(prompt) {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.35, maxOutputTokens: 1200 }
+        generationConfig: { temperature: 0.35, maxOutputTokens: 3000 }
       })
     }
   );
@@ -48,7 +51,7 @@ async function askOpenRouter(prompt) {
     body: JSON.stringify({
       model: process.env.OPENROUTER_MODEL || "deepseek/deepseek-v3.2",
       temperature: 0.35,
-      max_tokens: 1200,
+      max_tokens: 3000,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: prompt }
@@ -73,6 +76,15 @@ module.exports = async function handler(req, res) {
   if (!prompt) return res.status(400).json({ error: "A prompt is required." });
   if (prompt.length > MAX_PROMPT_LENGTH) {
     return res.status(413).json({ error: `Prompt must be ${MAX_PROMPT_LENGTH} characters or fewer.` });
+  }
+
+  const hasGemini = Boolean(process.env.GEMINI_API_KEY);
+  const hasOpenRouter = Boolean(process.env.OPENROUTER_API_KEY);
+  if (!hasGemini && !hasOpenRouter) {
+    return res.status(503).json({
+      error: "MedicStrong AI is not configured yet. Add a GEMINI_API_KEY or OPENROUTER_API_KEY in the Vercel project environment variables, then redeploy.",
+      code: "AI_PROVIDER_NOT_CONFIGURED"
+    });
   }
 
   const providers = [askGemini, askOpenRouter];
