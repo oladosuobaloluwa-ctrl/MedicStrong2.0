@@ -68,7 +68,7 @@ class MainActivity : ComponentActivity() {
  Scaffold(containerColor=Color(0xFFF5F7FB),bottomBar={
   NavigationBar { Destination.entries.forEach { d ->
    val icon=when(d){Destination.HOME->Icons.Default.Home;Destination.ATLAS->Icons.Default.ViewInAr;Destination.TUTOR->Icons.Default.AutoAwesome;Destination.STUDY->Icons.Default.Book}
-   NavigationBarItem(selected==d,{selected=d},{Icon(icon,contentDescription=d.label)},{Text(d.label)})
+   NavigationBarItem(selected=selected==d,onClick={selected=d},icon={Icon(icon,contentDescription=d.label)},label={Text(d.label)})
   } }
  }) { padding ->
   when(selected) {
