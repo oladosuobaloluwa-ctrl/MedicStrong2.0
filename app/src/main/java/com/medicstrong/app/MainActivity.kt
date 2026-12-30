@@ -109,11 +109,113 @@ class MainActivity : ComponentActivity() {
   }
   if(!started) {
    val note=when(subject) {
-    "Anatomy" -> "Brachial plexus: roots C5–T1; trunks upper C5–C6, middle C7, lower C8–T1. Cords are named in relation to the second part of the axillary artery."
-    "Physiology" -> "Cardiac cycle: stroke volume = EDV − ESV. Cardiac output = heart rate × stroke volume. S1 is associated with AV valve closure; S2 with semilunar valve closure."
-    else -> "Glycolysis is a cytosolic pathway converting glucose to pyruvate. PFK-1 catalyses the major committed regulatory step."
+    "Anatomy" -> """
+BRAchIAL PLEXUS AND PERIPHERAL NERVES
+
+1. OVERVIEW
+The brachial plexus is the major nerve network supplying the upper limb. It is formed mainly by the anterior rami of C5, C6, C7, C8 and T1. Its fibres carry motor, sensory and sympathetic information. Variants include prefixed plexuses (often C4 contribution) and postfixed plexuses (often T2 contribution).
+
+2. ORGANISATION
+Remember: Roots → Trunks → Divisions → Cords → Branches.
+• Roots: C5–T1; emerge between anterior and middle scalene muscles.
+• Trunks: upper (C5–C6), middle (C7), lower (C8–T1), in the posterior triangle.
+• Divisions: each trunk forms anterior and posterior divisions behind the clavicle. Anterior divisions generally supply flexor compartments; posterior divisions generally supply extensor compartments.
+• Cords: lateral, medial and posterior, named in relation to the second part of the axillary artery.
+• Terminal branches: musculocutaneous, median, ulnar, axillary and radial nerves.
+
+3. TERMINAL NERVES
+Musculocutaneous (C5–C7): pierces coracobrachialis; supplies coracobrachialis, biceps brachii and most of brachialis; continues as lateral cutaneous nerve of forearm. Injury weakens elbow flexion and supination and reduces lateral forearm sensation.
+Axillary (C5–C6): passes through quadrangular space with posterior circumflex humeral artery; supplies deltoid and teres minor. Surgical-neck fracture or shoulder dislocation can injure it, causing weak abduction from about 15–90° and sensory loss over the regimental-badge area.
+Radial (C5–T1): arises from posterior cord, passes through triangular interval and radial groove with profunda brachii artery; supplies posterior arm and forearm. Injury may cause wrist drop; proximal lesions may also weaken elbow extension.
+Median (usually C6–T1): formed by lateral and medial roots, passes through cubital fossa and carpal tunnel. Supplies most forearm flexors and thenar muscles. Exceptions include flexor carpi ulnaris and medial half of flexor digitorum profundus. Carpal tunnel compression causes paraesthesia in lateral 3½ digits and thenar weakness; central palm sensation is often spared.
+Ulnar (C8–T1): passes behind medial epicondyle, between heads of flexor carpi ulnaris and through Guyon canal. Supplies flexor carpi ulnaris, medial half of flexor digitorum profundus and most intrinsic hand muscles. Injury impairs finger abduction/adduction and pinch and may cause clawing.
+
+4. CLINICAL LOCALISATION
+• Erb-Duchenne palsy: upper trunk C5–C6 injury; weak shoulder abduction, lateral rotation and elbow flexion; classic waiter's-tip posture.
+• Klumpke palsy: lower trunk C8–T1 injury; intrinsic hand weakness and clawing; possible Horner syndrome if T1 sympathetic fibres are affected.
+• Long thoracic nerve injury: serratus anterior paralysis and medial scapular winging, especially on wall push.
+• Radial groove lesion: wrist drop with variable sensory deficit on dorsum of hand.
+
+5. EXAM APPROACH
+For each nerve lesion state: mechanism and site, motor deficit, sensory territory, reflex changes where relevant, and structures spared. Distinguish root lesions from terminal nerve lesions by testing muscles supplied by different peripheral nerves that share a root.
+
+HIGH-YIELD: Roots C5–T1; cords named around second part of axillary artery; axillary nerve supplies deltoid; radial nerve supplies extensors; median supplies most forearm flexors; ulnar supplies most intrinsic hand muscles.
+""".trimIndent()
+    "Physiology" -> """
+CARDIAC CYCLE AND CARDIAC OUTPUT
+
+1. DEFINITIONS
+The cardiac cycle is the sequence of electrical and mechanical events in one heartbeat. At 75 beats/min it lasts about 0.8 seconds; tachycardia shortens diastole disproportionately.
+Stroke volume (SV) = end-diastolic volume (EDV) − end-systolic volume (ESV).
+Cardiac output (CO) = heart rate (HR) × stroke volume. Resting adult CO is approximately 5 L/min, with variation.
+Ejection fraction (EF) = SV / EDV × 100%; normal left ventricular EF is commonly around 55–70%, depending on method and context.
+
+2. PHASES AND VALVE EVENTS
+Atrial systole: atria contract and complete ventricular filling. AV valves are open; semilunar valves are closed.
+Isovolumetric ventricular contraction: ventricular pressure rises; mitral and tricuspid valves close (S1). All valves are closed, so volume stays constant.
+Ventricular ejection: ventricular pressure exceeds aortic/pulmonary pressure; semilunar valves open and blood is ejected. Ventricular volume falls.
+Isovolumetric relaxation: ventricles relax; aortic and pulmonary valves close (S2). All valves are closed; volume remains at ESV while pressure falls.
+Ventricular filling: ventricular pressure falls below atrial pressure; AV valves open. Rapid filling is followed by diastasis, then the next atrial systole.
+
+3. PRESSURE–VOLUME LOOP
+The loop plots left ventricular pressure against volume. Isovolumetric contraction is the vertical rise; ejection moves left as volume falls; isovolumetric relaxation is the vertical fall; filling moves right. Loop width represents stroke volume; loop area approximates external stroke work.
+
+4. DETERMINANTS OF CARDIAC OUTPUT
+Preload: initial myocardial fibre stretch before contraction; related to end-diastolic volume and venous return. Within physiological limits, increased preload increases force and stroke volume through the Frank–Starling mechanism.
+Afterload: load the ventricle must overcome to eject blood; related to arterial pressure and ventricular wall stress. Increased afterload tends to increase ESV and reduce SV acutely.
+Contractility: intrinsic force generation at a given preload and afterload. Sympathetic beta-1 stimulation increases contractility, usually raising SV and EF and reducing ESV.
+Heart rate: moderate increases can raise CO, but excessive tachycardia shortens filling time and may reduce SV and coronary perfusion.
+
+5. AUTONOMIC REGULATION
+Sympathetic beta-1 stimulation increases SA-node firing, AV conduction and myocardial contractility. Vagal parasympathetic activity slows SA-node firing and AV conduction, with stronger effects on atria than ventricles. Venous return is supported by blood volume, venous tone, skeletal-muscle pump and respiratory pump.
+
+6. HEART SOUNDS AND CLINICAL LINKS
+S1: mitral and tricuspid (AV) valve closure at the start of ventricular systole.
+S2: aortic and pulmonary (semilunar) valve closure at the end of systole. Physiological splitting of S2 occurs during inspiration because pulmonary valve closure is delayed.
+Reduced ventricular compliance impairs filling; hypertension increases left ventricular afterload; tachycardia can compromise filling and coronary perfusion.
+
+HIGH-YIELD: CO = HR × SV; SV = EDV − ESV; S1 = AV closure; S2 = semilunar closure; preload = filling/stretch; afterload = ejection load; contractility = intrinsic inotropic state.
+""".trimIndent()
+    else -> """
+GLYCOLYSIS, GLUCONEOGENESIS AND GLYCOGEN METABOLISM
+
+1. GLYCOLYSIS
+Glycolysis is a cytosolic pathway converting one glucose to two pyruvate molecules. When NAD+ must be regenerated without sufficient mitochondrial oxidation, pyruvate is reduced to lactate. Erythrocytes depend on glycolysis because they lack mitochondria.
+Investment phase uses 2 ATP:
+• Hexokinase (most tissues) or glucokinase (liver and pancreatic beta cells) converts glucose to glucose-6-phosphate. Hexokinase has a lower Km and is inhibited by G6P; glucokinase has a higher Km and is induced by insulin in liver.
+• Phosphoglucose isomerase converts G6P to fructose-6-phosphate.
+• PFK-1 converts fructose-6-phosphate to fructose-1,6-bisphosphate. This is the major committed regulatory step. ATP and citrate inhibit; AMP/ADP and fructose-2,6-bisphosphate activate.
+• Aldolase splits the six-carbon sugar into two triose phosphates; triose phosphate isomerase interconverts them.
+Payoff phase generates 4 ATP and 2 NADH:
+• Glyceraldehyde-3-phosphate dehydrogenase generates NADH.
+• Phosphoglycerate kinase and pyruvate kinase generate ATP by substrate-level phosphorylation.
+Net yield: 2 ATP, 2 NADH and 2 pyruvate per glucose. Anaerobic conversion to lactate regenerates NAD+ and gives 2 ATP net.
+
+2. PYRUVATE FATES
+Pyruvate dehydrogenase converts pyruvate to acetyl-CoA in mitochondria, producing NADH and CO2; acetyl-CoA enters the citric acid cycle. Pyruvate carboxylase converts pyruvate to oxaloacetate using ATP and biotin; it is activated by acetyl-CoA and supports gluconeogenesis/anaplerosis.
+
+3. GLUCONEOGENESIS
+Glucose is synthesised from non-carbohydrate precursors, mainly in liver and, during prolonged fasting, kidney cortex. Precursors include lactate (Cori cycle), alanine and other glucogenic amino acids, glycerol and propionate. Even-chain fatty acids do not produce net glucose in humans.
+Three irreversible glycolytic steps require bypasses:
+• Pyruvate → oxaloacetate (pyruvate carboxylase; ATP, biotin), then oxaloacetate → phosphoenolpyruvate (PEP carboxykinase; GTP).
+• Fructose-1,6-bisphosphate → fructose-6-phosphate (fructose-1,6-bisphosphatase); inhibited by AMP and fructose-2,6-bisphosphate, activated by citrate.
+• Glucose-6-phosphate → glucose (glucose-6-phosphatase in liver and kidney; skeletal muscle lacks this enzyme).
+Making one glucose from two pyruvate requires 4 ATP, 2 GTP and 2 NADH. Glucagon/fasting favour glucose production; insulin favours glycolysis and storage.
+
+4. GLYCOGEN METABOLISM
+Glycogenesis stores glucose as glycogen. G6P is converted to G1P, then UDP-glucose. Glycogen synthase extends alpha-1,4 chains; branching enzyme creates alpha-1,6 branches. Insulin favours glycogen synthesis.
+Glycogenolysis: glycogen phosphorylase cleaves alpha-1,4 bonds to release G1P; debranching enzyme handles branch points; phosphoglucomutase converts G1P to G6P. Liver can release free glucose using glucose-6-phosphatase; skeletal muscle uses G6P locally for glycolysis. Glucagon acts on liver; adrenaline acts on liver and muscle.
+
+5. CLINICAL CORRELATIONS
+• Von Gierke disease (glucose-6-phosphatase deficiency): fasting hypoglycaemia, lactic acidosis, hyperuricaemia and hepatomegaly.
+• McArdle disease (muscle glycogen phosphorylase deficiency): exercise intolerance, cramps and sometimes myoglobinuria.
+• Pyruvate dehydrogenase deficiency: lactic acidosis and neurological impairment.
+• Erythrocytes produce lactate; liver glycogen helps maintain blood glucose; muscle glycogen supports local contraction.
+
+HIGH-YIELD: PFK-1 is the major committed regulatory step; gluconeogenesis bypasses three irreversible glycolytic reactions; skeletal muscle lacks glucose-6-phosphatase.
+""".trimIndent()
    }
-   Card(colors=CardDefaults.cardColors(containerColor=Color.White)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){Text("Quick revision",style=MaterialTheme.typography.titleLarge);Text(note);Text("Based on MedicStrong study-note records",style=MaterialTheme.typography.labelSmall,color=Color(0xFF64748B))}}
+   Card(colors=CardDefaults.cardColors(containerColor=Color.White)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){Text("Detailed MBBS notes",style=MaterialTheme.typography.titleLarge);Text(note,style=MaterialTheme.typography.bodyMedium);Text("Core teaching notes • Verify against your course texts",style=MaterialTheme.typography.labelSmall,color=Color(0xFF64748B))}}
    Text("${filtered.size} practice questions available",style=MaterialTheme.typography.titleMedium)
    Button(onClick={started=true;index=0;score=0;chosen=-1;answered=false},modifier=Modifier.fillMaxWidth()){Text("Start CBT practice")}
    Text("This starter set is a subset of the existing question bank, not the full bank.",style=MaterialTheme.typography.bodySmall,color=Color(0xFF64748B))
