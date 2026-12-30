@@ -1,6 +1,12 @@
 package com.medicstrong.app
 
 import android.os.Bundle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.clickable
@@ -68,7 +74,7 @@ class MainActivity : ComponentActivity() {
   when(selected) {
    Destination.HOME -> HomeScreen(padding){selected=it}
    Destination.ATLAS -> AtlasScreen(padding)
-   Destination.TUTOR -> FeatureScreen("Socratic AI","The AI service is not connected yet. It will use a protected server endpoint; no provider key will be stored in the Android app.",padding)
+   Destination.TUTOR -> SocraticTutorScreen(padding)
    Destination.STUDY -> StudyScreen(padding)
   }
  }
@@ -149,8 +155,64 @@ class MainActivity : ComponentActivity() {
   Text("This is a searchable text catalogue, not the promised interactive 3D model. The 3D renderer and licensed model assets still need to be added.",style=MaterialTheme.typography.bodySmall,color=Color(0xFF8A4B16))
  }
 }
-@Composable private fun FeatureScreen(title:String,description:String,padding:PaddingValues) {
- Column(Modifier.fillMaxSize().padding(padding).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){Text(title,style=MaterialTheme.typography.headlineMedium,color=Color(0xFF102A56));Text(description,color=Color(0xFF5E6878));Text("Status: not connected yet.",style=MaterialTheme.typography.bodySmall)}
+private data class ChatMessage(val text:String,val fromUser:Boolean)
+
+@Composable private fun SocraticTutorScreen(padding:PaddingValues) {
+ var prompt by remember { mutableStateOf("") }
+ var messages by remember { mutableStateOf(listOf(ChatMessage("Hello! I’m your MedicStrong Socratic Tutor. Ask me about Anatomy, Physiology or Medical Biochemistry. I’ll guide you step by step.",false))) }
+ var loading by remember { mutableStateOf(false) }
+ var error by remember { mutableStateOf<String?>(null) }
+ val scope=rememberCoroutineScope()
+ Column(Modifier.fillMaxSize().padding(padding).padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+  Text("Socratic AI",style=MaterialTheme.typography.headlineMedium,color=Color(0xFF102A56))
+  Text("A guided medical learning assistant",color=Color(0xFF64748B))
+  Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+   messages.forEach { message ->
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=if(message.fromUser) Arrangement.End else Arrangement.Start) {
+     Card(colors=CardDefaults.cardColors(containerColor=if(message.fromUser) Color(0xFFE5EDFF) else Color.White),modifier=Modifier.fillMaxWidth(0.92f)) {
+      Text(message.text,modifier=Modifier.padding(14.dp),color=Color(0xFF17243A))
+     }
+    }
+   }
+   if(loading) { Text("MedicStrong is thinking…",color=Color(0xFF64748B),style=MaterialTheme.typography.bodySmall) }
+   error?.let { Text(it,color=Color(0xFFB42318),style=MaterialTheme.typography.bodySmall) }
+  }
+  Row(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
+   OutlinedTextField(value=prompt,onValueChange={prompt=it},modifier=Modifier.weight(1f),label={Text("Ask a medical question")},enabled=!loading,maxLines=3)
+   Button(enabled=!loading && prompt.isNotBlank(),onClick={
+    val question=prompt.trim()
+    prompt=""
+    messages=messages+ChatMessage(question,true)
+    error=null
+    loading=true
+    scope.launch {
+     try {
+      val answer=withContext(Dispatchers.IO) {
+       val connection=(URL("https://medicstrong-2-0.vercel.app/api/socratic").openConnection() as HttpURLConnection)
+       connection.requestMethod="POST"
+       connection.connectTimeout=12000
+       connection.readTimeout=35000
+       connection.doOutput=true
+       connection.setRequestProperty("Content-Type","application/json")
+       try {
+        connection.outputStream.use { it.write(JSONObject().put("prompt",question).toString().toByteArray(Charsets.UTF_8)) }
+        val status=connection.responseCode
+        val stream=if(status in 200..299) connection.inputStream else connection.errorStream
+        val body=stream?.bufferedReader()?.use{it.readText()} ?: "{}"
+        val json=JSONObject(body)
+        if(status !in 200..299) throw IllegalStateException(json.optString("error","AI request failed (HTTP $status)."))
+        json.optString("answer").takeIf{it.isNotBlank()} ?: throw IllegalStateException("The AI returned an empty answer.")
+       } finally { connection.disconnect() }
+      }
+      messages=messages+ChatMessage(answer,false)
+     } catch(e:Exception) {
+      error=e.message ?: "Could not reach MedicStrong AI. Check your connection and try again."
+     } finally { loading=false }
+    }
+   }) { Text("Send") }
+  }
+  Text("Educational use only. AI answers can contain errors; verify important facts with trusted learning resources.",style=MaterialTheme.typography.bodySmall,color=Color(0xFF64748B))
+ }
 }
 @Composable private fun FeatureCard(title:String,description:String,action:String,onClick:()->Unit) {
  Card(colors=CardDefaults.cardColors(containerColor=Color.White),modifier=Modifier.fillMaxWidth().clickable(onClick=onClick)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(5.dp)){Text(title,style=MaterialTheme.typography.titleMedium,color=Color(0xFF102A56));Text(description,color=Color(0xFF5E6878),style=MaterialTheme.typography.bodyMedium);Text(action,color=Color(0xFF2459A6),style=MaterialTheme.typography.labelLarge)}}
