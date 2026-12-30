@@ -19,3 +19,14 @@ Open this repository in Android Studio (Hedgehog or newer), allow Gradle sync, t
 
 ## Security
 Never commit Gemini, OpenRouter, DeepSeek, Supabase service-role, or other private keys. Mobile clients must not contain privileged backend secrets.
+
+
+## Socratic AI API (Vercel)
+The repository includes a server-side endpoint at `/api/socratic`. Deploy this repository to Vercel, then configure secrets in Vercel Project Settings → Environment Variables:
+
+- `GEMINI_API_KEY` (optional primary provider)
+- `GEMINI_MODEL` (optional; defaults to `gemini-3.8-flash`)
+- `OPENROUTER_API_KEY` (optional fallback provider)
+- `OPENROUTER_MODEL` (optional; defaults to `deepseek/deepseek-v3.2`)
+
+At least one provider key is required. Never put provider keys in Android source code, GitHub, or a `NEXT_PUBLIC_` variable. The endpoint validates prompt size, uses request timeouts, and falls back from Gemini to OpenRouter. Provider availability and model access still need to be tested after deployment.
